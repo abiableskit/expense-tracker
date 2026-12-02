@@ -47,7 +47,7 @@ export function SummaryPanel({ summary }: { summary: Summary | null }) {
               <BarChart data={months}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="month" tickLine={false} />
-                <YAxis tickFormatter={(v: number) => `$${v}`} width={60} tickLine={false} />
+                <YAxis tickFormatter={(v: number) => `P${v.toLocaleString("en-BW")}`} width={70} tickLine={false} />
                 <Tooltip formatter={(v) => formatMoney(Number(v))} />
                 <Bar dataKey="total" fill="#2563eb" radius={[4, 4, 0, 0]} />
               </BarChart>
