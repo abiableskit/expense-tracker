@@ -8,7 +8,7 @@ describe("format", () => {
   });
 
   it("formats ISO dates without time-zone shifts", () => {
-    expect(formatDate("2026-01-01")).toBe("Jan 1, 2026");
+    expect(formatDate("2026-01-01")).toBe("1 Jan 2026");
   });
 
   it("formats months and capitalises words", () => {

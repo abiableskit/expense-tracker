@@ -11,7 +11,7 @@ export function formatMoney(value: string | number): string {
 export function formatDate(iso: string): string {
   // Parse as a local date so "2026-01-15" never shifts a day because of time zones.
   const [y, m, d] = iso.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-US", {
+  return new Date(y, m - 1, d).toLocaleDateString("en-GB", {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -20,7 +20,7 @@ export function formatDate(iso: string): string {
 
 export function formatMonth(yyyyMm: string): string {
   const [y, m] = yyyyMm.split("-").map(Number);
-  return new Date(y, m - 1, 1).toLocaleDateString("en-US", { month: "short", year: "2-digit" });
+  return new Date(y, m - 1, 1).toLocaleDateString("en-GB", { month: "short", year: "2-digit" });
 }
 
 export function capitalize(s: string): string {

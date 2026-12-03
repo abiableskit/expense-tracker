@@ -1,2 +1,4 @@
-fastapi[standard]>=0.115
-sqlmodel>=0.0.22
+# Lower bound = oldest tested version; upper bound = next major release, so an incompatible
+# release can never be installed by surprise (on a fresh install, in CI or on Streamlit Cloud).
+fastapi[standard]>=0.115,<1
+sqlmodel>=0.0.22,<0.1

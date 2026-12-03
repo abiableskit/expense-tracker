@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+      - run: npm ci   # exact versions from package-lock.json
       - run: npm test
       - run: npm run build   # includes a strict TypeScript type-check
 
@@ -37,3 +37,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker compose build
+      - name: Start the whole app with one command and check it works end to end
+        run: |
+          docker compose up -d --wait
+          curl -fsS http://localhost:8080/ | grep -q "<div id=\"root\">"                     # the React app is served by nginx
+          curl -fsS -X POST http://localhost:8080/api/expenses -H "Content-Type: application/json" \
+               -d '{"description":"Smoke test","amount":"12.50","category":"food","date":"2026-01-15"}'
+          curl -fsS http://localhost:8080/api/expenses | grep -q "Smoke test"                # nginx proxies /api to FastAPI
+      - name: Show logs if anything failed
+        if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down -v
