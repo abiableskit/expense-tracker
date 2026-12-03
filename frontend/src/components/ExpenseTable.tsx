@@ -1,3 +1,4 @@
+import { Icon } from "./Icon";
 import { capitalize, formatDate, formatMoney } from "../format";
 import type { Expense } from "../types";
 
@@ -58,11 +59,11 @@ export function ExpenseTable({ expenses, loading, page, hasNext, onPage, onEdit,
       )}
       <nav className="pager" aria-label="Pagination">
         <button className="secondary" disabled={page === 0 || loading} onClick={() => onPage(page - 1)}>
-          ← Previous
+          <Icon name="chevron-left" size={16} /> Previous
         </button>
         <span className="muted">Page {page + 1}</span>
         <button className="secondary" disabled={!hasNext || loading} onClick={() => onPage(page + 1)}>
-          Next →
+          Next <Icon name="chevron-right" size={16} />
         </button>
       </nav>
     </section>

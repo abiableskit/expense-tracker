@@ -3,6 +3,7 @@ import { api } from "./api";
 import { ExpenseForm } from "./components/ExpenseForm";
 import { ExpenseTable } from "./components/ExpenseTable";
 import { FilterBar, NO_FILTERS } from "./components/FilterBar";
+import { Icon } from "./components/Icon";
 import { SummaryPanel } from "./components/SummaryPanel";
 import type { Expense, ExpenseInput, Filters, Summary } from "./types";
 
@@ -66,15 +67,18 @@ export default function App() {
   return (
     <div className="app">
       <header>
-        <h1>💸 Expense Tracker</h1>
+        <h1 className="brand">
+          <span className="brand-mark"><Icon name="wallet" size={20} /></span>
+          Expense Tracker
+        </h1>
         <FilterBar filters={filters} onChange={changeFilters} />
       </header>
 
       {error && (
         <div className="alert" role="alert">
           {error}
-          <button className="link" onClick={() => setError(null)} aria-label="Dismiss error">
-            ✕
+          <button className="link icon-button" onClick={() => setError(null)} aria-label="Dismiss error">
+            <Icon name="x" />
           </button>
         </div>
       )}

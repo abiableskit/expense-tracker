@@ -1,4 +1,4 @@
-# 💸 Expense Tracker: a full-stack app with React, TypeScript and FastAPI
+# Expense Tracker: a full-stack app with React, TypeScript and FastAPI
 
 A full-stack personal finance app. The **React + TypeScript** frontend lets you add, edit, filter and delete expenses and shows your spending in charts. The **FastAPI** backend stores the data and calculates the insights. The two run together with **Docker Compose**, and GitHub Actions tests both sides on every push.
 

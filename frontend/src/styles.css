@@ -83,3 +83,11 @@ td { padding: 10px 8px; border-bottom: 1px solid var(--border); }
   .charts, .layout { grid-template-columns: 1fr; }
   .form { position: static; }
 }
+
+/* Icons */
+.svg-icon { display: inline-block; flex-shrink: 0; vertical-align: -0.2em; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px;
+  background: var(--primary); color: #fff; }
+.pager button { display: inline-flex; align-items: center; gap: 4px; }
+.icon-button { display: inline-flex; align-items: center; padding: 4px; }
