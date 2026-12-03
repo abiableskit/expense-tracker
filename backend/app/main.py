@@ -1,4 +1,7 @@
-"""Expense Tracker REST API built with FastAPI and SQLModel."""
+"""Expense Tracker REST API built with FastAPI and SQLModel.
+
+I chose FastAPI because it checks every request against my models automatically and writes the API docs
+(at /docs) for me."""
 from collections import defaultdict
 from contextlib import asynccontextmanager
 from datetime import date as Date
@@ -22,6 +25,7 @@ from .models import (
 
 
 @asynccontextmanager
+# Create the tables when the server starts, so a fresh install works with no setup step.
 async def lifespan(_: FastAPI):
     init_db()
     yield
@@ -34,9 +38,11 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+# Every endpoint gets its own database session this way, and tests can swap in a separate test database.
 SessionDep = Annotated[Session, Depends(get_session)]
 
 
+# One helper so every endpoint answers a missing expense the same way: 404 with a clear message.
 def _get_or_404(session: Session, expense_id: int) -> Expense:
     expense = session.get(Expense, expense_id)
     if expense is None:
@@ -44,6 +50,7 @@ def _get_or_404(session: Session, expense_id: int) -> Expense:
     return expense
 
 
+# The list and the summary share this, so the totals always match the rows you're looking at.
 def _filtered(category: Optional[Category], start: Optional[Date], end: Optional[Date]):
     if start and end and start > end:
         raise HTTPException(422, "start must be on or before end")
@@ -92,6 +99,7 @@ def summary(
     end: Optional[Date] = None,
 ):
     expenses = session.exec(_filtered(category, start, end)).all()
+    # Decimal, never float: money must add up to the exact thebe.
     total = sum((e.amount for e in expenses), Decimal("0"))
     count = len(expenses)
 
@@ -123,6 +131,7 @@ def get_expense(expense_id: int, session: SessionDep):
 @app.patch("/expenses/{expense_id}", response_model=ExpenseRead, tags=["expenses"])
 def update_expense(expense_id: int, payload: ExpenseUpdate, session: SessionDep):
     expense = _get_or_404(session, expense_id)
+    # exclude_unset: only the fields the user actually sent are changed (that's what PATCH means).
     expense.sqlmodel_update(payload.model_dump(exclude_unset=True))
     session.add(expense)
     session.commit()

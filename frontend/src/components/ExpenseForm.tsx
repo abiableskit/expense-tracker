@@ -10,6 +10,8 @@ interface Props {
 
 type Errors = Partial<Record<keyof ExpenseInput, string>>;
 
+// These rules mirror the back end's, so the user sees mistakes instantly. The back end still checks again,
+// because anyone can call the API directly.
 export function validate(input: ExpenseInput): Errors {
   const errors: Errors = {};
   if (!input.description.trim()) errors.description = "Description is required";

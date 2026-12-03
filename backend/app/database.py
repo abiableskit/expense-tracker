@@ -4,8 +4,10 @@ from collections.abc import Iterator
 
 from sqlmodel import Session, SQLModel, create_engine
 
+# SQLite by default (one file, nothing to install). Setting DATABASE_URL points it at another database, such as PostgreSQL.
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./expenses.db")
 
+# SQLite normally allows one thread; FastAPI uses several, so I relax that for SQLite only.
 connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
 engine = create_engine(DATABASE_URL, connect_args=connect_args)
 

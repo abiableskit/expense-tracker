@@ -21,6 +21,7 @@ export default function App() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
+      // I fetch the page of expenses and the summary at the same time, so the page loads faster.
       const [list, sum] = await Promise.all([
         api.list(filters, page * PAGE_SIZE, PAGE_SIZE),
         api.summary(filters),
@@ -39,11 +40,13 @@ export default function App() {
     load();
   }, [load]);
 
+  // New filters start back at page 1; otherwise you could land on an empty page 5.
   function changeFilters(next: Filters) {
     setFilters(next);
     setPage(0);
   }
 
+  // After any change I reload from the server, so the table and the totals can never disagree.
   async function run(action: () => Promise<unknown>) {
     try {
       await action();

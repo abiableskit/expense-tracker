@@ -1,4 +1,7 @@
-"""Database and API schemas for expenses."""
+"""Database and API schemas for expenses.
+
+I define each shape once and reuse it: ExpenseBase holds the shared fields and rules, Expense is the database
+table, and Create/Read/Update are what the API accepts and returns."""
 from datetime import date as Date
 from decimal import Decimal
 from enum import Enum
@@ -7,6 +10,7 @@ from typing import Optional
 from sqlmodel import Field, SQLModel
 
 
+# A fixed list of categories, so the charts never split 'Food' and 'food' into two.
 class Category(str, Enum):
     food = "food"
     transport = "transport"
@@ -20,6 +24,7 @@ class Category(str, Enum):
 
 class ExpenseBase(SQLModel):
     description: str = Field(min_length=1, max_length=200)
+    # The API refuses zero or negative amounts and more than 2 decimal places, even if someone skips the front end.
     amount: Decimal = Field(gt=0, max_digits=12, decimal_places=2)
     category: Category = Field(default=Category.other, index=True)
     date: Date = Field(default_factory=Date.today, index=True)
